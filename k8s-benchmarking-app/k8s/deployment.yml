@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: benchmark-app
 spec:
-  replicas: 1 # Start with 1 to test the baseline
+  replicas: 1
   selector:
     matchLabels:
       app: benchmark-app
@@ -14,14 +14,14 @@ spec:
     spec:
       containers:
       - name: react-app
-        image: your-docker-username/k8s-benchmarking-app:latest # Replace with your Docker Hub name
+        image: garyhsieh0422/k8s-benchmarking-app:latest # Check line 22 here
         ports:
         - containerPort: 80
         resources:
           requests:
-            cpu: "100m" # 0.1 CPU core. This is the baseline for HPA calculation.
+            cpu: "100m"
           limits:
-            cpu: "200m" # Prevents one pod from taking over the whole EC2 instance.
+            cpu: "200m"
 ---
 apiVersion: v1
 kind: Service
