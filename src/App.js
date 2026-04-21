@@ -10,11 +10,10 @@ function App() {
     setLoading(true);
     setStatus("Calculating Primes (Generating CPU Load)...");
     
-    // We use a Timeout to allow the UI to update before the blocking loop starts
+    
     setTimeout(() => {
       const startTime = performance.now();
-      
-      // Intensive mathematical operation
+     
       let primes = [];
       for (let i = 2; i < 10000000; i++) {
         let isPrime = true;
